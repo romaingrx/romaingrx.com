@@ -3,7 +3,6 @@ import icon from 'astro-icon';
 import pagefind from 'astro-pagefind';
 
 // Astro integrations
-import cloudflare from '@astrojs/cloudflare';
 import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
@@ -24,11 +23,6 @@ import { remarkReadingTime } from './src/lib/remark-reading-time.mjs';
 // https://astro.build/config
 export default defineConfig({
   site: import.meta.env.PROD ? 'https://romaingrx.com' : 'http://localhost:4321',
-  adapter: cloudflare({
-    // Optimize images with sharp at build time; dev serves originals.
-    imageService: import.meta.env.PROD ? 'custom' : 'passthrough',
-    prerenderEnvironment: 'node',
-  }),
   env: {
     schema: {
       NODE_ENV: envField.enum({
@@ -85,13 +79,6 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss(), excalidraw()],
-    resolve: {
-      // Use react-dom/server.edge instead of react-dom/server.browser for React 19.
-      // Without this, MessageChannel from node:worker_threads needs to be polyfilled.
-      alias: import.meta.env.PROD && {
-        'react-dom/server': 'react-dom/server.edge',
-      },
-    },
   },
   // Astro 7 defaults to 'jsx', which strips whitespace between inline
   // elements; keep the v6 behavior so prose and links render as before.

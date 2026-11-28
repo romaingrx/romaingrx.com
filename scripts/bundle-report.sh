@@ -7,7 +7,7 @@
 
 set -euo pipefail
 
-DIST="dist/client"
+DIST="dist"
 JSON_MODE=false
 COMPARE_FILE=""
 BASELINE_JSON=""

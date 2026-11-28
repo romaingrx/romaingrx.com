@@ -14,7 +14,7 @@ The goal of the codebase is a site that is clean, simple, and light. Every rule 
 
 # Commands
 
-- `pnpm dev` — start the dev server (generates Cloudflare types first).
+- `pnpm dev` — start the dev server.
 - `pnpm build` — type-check and build to `dist/`.
 - `pnpm check` — Astro type check.
 - `pnpm lint` / `pnpm lint:fix` — Oxlint.
