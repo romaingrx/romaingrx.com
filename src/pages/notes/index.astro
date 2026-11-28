@@ -1,20 +1,9 @@
 ---
-import NoteList from '@/components/note/note-list.astro';
-import { PageHeader } from '@/components/patterns/page-header';
-import { Container } from '@/components/ui/container';
-import BaseLayout from '@/layouts/base-layout.astro';
-import { getEntries } from '@/lib/collections';
-
-const notes = await getEntries('note');
-
-const title = 'Notes';
-const description =
-  'Collection of notes, thoughts, and documentation on various topics. Notes are usually short thoughts, ideas, tricks, or documentation on a specific topic.';
+import EntryListLayout from '@/layouts/entry-list-layout.astro';
 ---
 
-<BaseLayout title={title} description={description}>
-  <Container size="article" class="space-y-12 py-8">
-    <PageHeader title={title} description={description} />
-    <NoteList notes={notes} />
-  </Container>
-</BaseLayout>
+<EntryListLayout
+  collection="note"
+  title="Notes"
+  description="Collection of notes, thoughts, and documentation on various topics. Notes are usually short thoughts, ideas, tricks, or documentation on a specific topic."
+/>
