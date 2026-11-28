@@ -3,6 +3,7 @@ import '@/styles/globals.css';
 import { Font } from 'astro:assets';
 import Footer from '@/components/site/footer.astro';
 import Header from '@/components/site/header.astro';
+import { site } from '@/configs/site';
 
 interface Props {
   title: string;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const { title, description, ogImage = '/og-image.png' } = Astro.props;
+const pageTitle = title === site.title ? title : `${title} · ${site.title}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(ogImage, Astro.site);
 ---
@@ -21,7 +23,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <meta charset="UTF-8" />
     <!-- Apply the saved theme before first paint to avoid a light flash. -->
     <script is:inline>
-      (() => {
+      window.applyTheme = () => {
         let preference = 'system';
         try {
           const stored = localStorage.getItem('theme');
@@ -32,7 +34,9 @@ const ogImageURL = new URL(ogImage, Astro.site);
           (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
         document.documentElement.dataset.theme = preference;
-      })();
+      };
+      window.applyTheme();
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', window.applyTheme);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -41,7 +45,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
@@ -63,9 +67,15 @@ const ogImageURL = new URL(ogImage, Astro.site);
     class="bg-background relative min-h-screen w-screen"
     style="font-family: var(--font-fira-code)"
   >
+    <a
+      href="#main"
+      class="bg-background text-foreground sr-only z-[60] rounded-md px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+    >
+      Skip to content
+    </a>
     <div class="relative z-10 flex min-h-screen flex-col">
       <Header />
-      <main class="flex-1">
+      <main id="main" class="flex-1">
         <slot />
       </main>
       <Footer />

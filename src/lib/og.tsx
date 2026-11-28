@@ -1,9 +1,15 @@
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import satori from 'satori';
 import sharp from 'sharp';
 
 import { site } from '@/configs/site';
 import { tiles } from '@/lib/logo';
 import { svgToPng } from '@/lib/png';
+
+const require = createRequire(import.meta.url);
+const interFont = (weight: 500 | 800) =>
+  readFile(require.resolve(`@fontsource/inter/files/inter-latin-${weight}-normal.woff`));
 
 interface OGImageProps {
   title: string;
@@ -157,17 +163,13 @@ export async function generateOGImage({
     fonts: [
       {
         name: 'Inter',
-        data: await fetch('https://api.fontsource.org/v1/fonts/inter/latin-800-normal.ttf').then(
-          (res) => res.arrayBuffer(),
-        ),
+        data: await interFont(800),
         weight: 800,
         style: 'normal',
       },
       {
         name: 'Inter',
-        data: await fetch('https://api.fontsource.org/v1/fonts/inter/latin-500-normal.ttf').then(
-          (res) => res.arrayBuffer(),
-        ),
+        data: await interFont(500),
         weight: 500,
         style: 'normal',
       },

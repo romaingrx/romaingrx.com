@@ -1,4 +1,5 @@
 ---
+import { categories } from '@/configs/categories';
 import { Image } from 'astro:assets';
 import SmoothGradient from './smooth-gradient.astro';
 import { Stack } from '@/components/ui/stack';
@@ -39,7 +40,7 @@ const { post, class: className, showDescription = true, headingLevel = 2 } = Ast
 
   <Stack gap={1.5} class="pt-3">
     <Stack direction="row" align="center" gap={1.5} class="text-xs text-muted-foreground">
-      {post.data.categories[0] && <span class="capitalize">{post.data.categories[0]}</span>}
+      {post.data.categories[0] && <span>{categories[post.data.categories[0]]}</span>}
       <span>&middot;</span>
       <Time date={post.data.published_date} />
       <span>&middot;</span>

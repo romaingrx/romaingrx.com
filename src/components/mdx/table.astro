@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'table'>;
+---
+
+<div class="my-8 overflow-x-auto">
+  <table {...Astro.props}><slot /></table>
+</div>

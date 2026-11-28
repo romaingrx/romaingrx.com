@@ -2,17 +2,17 @@ type Slugged = { slug: string };
 
 export const routes = {
   home: '/',
-  about: '/about',
-  contact: '/contact',
+  about: '/about/',
+  contact: '/contact/',
 
-  blogs: '/blog',
-  blog: ({ slug }: Slugged) => `/blog/${slug}`,
-  blogTag: (tag: string) => `/blog/tag/${tag}`,
-  blogCategory: (category: string) => `/blog/category/${category}`,
+  blogs: '/blog/',
+  blog: ({ slug }: Slugged) => `/blog/${slug}/`,
+  blogTag: (tag: string) => `/blog/tag/${tag}/`,
+  blogCategory: (category: string) => `/blog/category/${category}/`,
 
-  notes: '/notes',
-  note: ({ slug }: Slugged) => `/notes/${slug}`,
-  noteTag: (tag: string) => `/notes/tag/${tag}`,
+  notes: '/notes/',
+  note: ({ slug }: Slugged) => `/notes/${slug}/`,
+  noteTag: (tag: string) => `/notes/tag/${tag}/`,
 } as const;
 
 export const navigation = [
