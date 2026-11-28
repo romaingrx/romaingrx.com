@@ -3,5 +3,5 @@
   "include": ["files", "dependencies", "devDependencies", "unlisted", "binaries", "unresolved"],
   "entry": ["scripts/*.mjs"],
   "ignore": [".agents/**"],
-  "ignoreDependencies": ["@iconify-json/.*"]
+  "ignoreDependencies": ["@iconify-json/.*", "@fontsource/inter"]
 }
