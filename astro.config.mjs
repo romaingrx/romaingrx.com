@@ -54,8 +54,10 @@ export default defineConfig({
   },
   integrations: [
     expressiveCode({
-      // TODO romaingrx: make a theme aware of the current theme
-      theme: 'one-dark-pro',
+      themes: ['one-light', 'one-dark-pro'],
+      // The theme toggle sets a class, so follow it instead of the OS setting.
+      useDarkModeMediaQuery: false,
+      themeCssSelector: (theme) => (theme.type === 'dark' ? '.dark' : ':root:not(.dark)'),
       shiki: shikiConfig,
       defaultProps: {
         wrap: true,
