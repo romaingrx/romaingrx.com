@@ -21,6 +21,4 @@ const isExternal = external ?? /^https?:\/\//.test(href);
   target={isExternal ? '_blank' : undefined}
   rel={isExternal ? 'noopener noreferrer' : undefined}
   {...props}
->
-  <slot />
-</a>
+><slot /></a>

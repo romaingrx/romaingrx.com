@@ -1,17 +1,17 @@
 ---
 import EntryListLayout from '@/layouts/entry-list-layout.astro';
-import { getTags } from '@/lib/collections';
+import { getEntries, getTags } from '@/lib/collections';
 
 export async function getStaticPaths() {
   return (await getTags('note')).map((tag) => ({ params: { tag } }));
 }
 
 const { tag } = Astro.params;
+const entries = (await getEntries('note')).filter((entry) => entry.data.tags.includes(tag));
 ---
 
 <EntryListLayout
-  collection="note"
   title={`Notes tagged "${tag}"`}
   description={`Notes tagged with ${tag}.`}
-  activeTag={tag}
+  entries={entries}
 />

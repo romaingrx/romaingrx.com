@@ -1,20 +1,17 @@
 ---
+import { PageHeader } from '@/components/patterns/page-header';
 import { Container } from '@/components/ui/container';
 import { Link } from '@/components/ui/link';
-import { Heading, Text } from '@/components/ui/text';
+import { Text } from '@/components/ui/text';
 import { routes } from '@/configs/routes';
 import BaseLayout from '@/layouts/base-layout.astro';
 ---
 
 <BaseLayout title="Page not found" description="The page you requested could not be found.">
   <meta slot="head" name="robots" content="noindex" />
-  <Container
-    as="section"
-    class="flex min-h-[50vh] flex-col items-center justify-center py-24 text-center"
-  >
-    <Text size="sm" tone="muted">404</Text>
-    <Heading level={1} class="mt-4">This page doesn't exist.</Heading>
-    <Text tone="muted" class="mt-4">
+  <Container class="flex flex-col gap-4 py-12 md:py-16">
+    <PageHeader title="This page doesn't exist" />
+    <Text tone="muted">
       The link may be out of date. Try the <Link href={routes.blogs}>blog</Link>, the <Link
         href={routes.notes}>notes</Link
       > or the <Link href={routes.home}>home page</Link>.

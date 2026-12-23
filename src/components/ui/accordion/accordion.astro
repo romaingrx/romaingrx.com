@@ -9,7 +9,7 @@ const { id, title } = Astro.props;
 
 <details class="group border-b last:border-b-0">
   <summary
-    class="focus-visible:border-ring focus-visible:ring-ring/50 w-full rounded-md transition-all outline-none focus-visible:ring-[3px]"
+    class="cursor-pointer list-none [&::-webkit-details-marker]:hidden"
   >
     <div
       id={id}

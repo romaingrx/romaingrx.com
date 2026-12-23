@@ -1,9 +1,10 @@
 ---
 import EntryListLayout from '@/layouts/entry-list-layout.astro';
+import { getEntries } from '@/lib/collections';
 ---
 
 <EntryListLayout
-  collection="blog"
   title="Blog"
   description="Explore my thoughts and insights on AI, machine learning, and software development."
+  entries={await getEntries('blog')}
 />

@@ -1,14 +1,22 @@
 ---
 import '@/styles/katex.css';
+import type { MarkdownHeading } from 'astro';
+import katexStylesheet from 'katex/dist/katex.min.css?url';
+import EntryFooter from '@/components/entry/entry-footer.astro';
+import EntryHeader from '@/components/entry/entry-header.astro';
+import TableOfContents from '@/components/entry/toc.astro';
+import { Container } from '@/components/ui/container';
+import { Prose } from '@/components/ui/prose';
 import type { Entry } from '@/lib/collections';
 import BaseLayout from './base-layout.astro';
 
+/** The page of one post or note. The slot is its rendered content. */
 interface Props {
   entry: Entry;
+  headings: MarkdownHeading[];
 }
 
-const { entry } = Astro.props;
-const isPost = entry.collection === 'blog';
+const { entry, headings } = Astro.props;
 ---
 
 <BaseLayout
@@ -16,15 +24,13 @@ const isPost = entry.collection === 'blog';
   description={entry.data.description ?? ''}
   ogImage={`/og/${entry.collection}/${entry.id}.png`}
 >
-  {
-    isPost && (
-      <link
-        slot="head"
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
-        crossorigin="anonymous"
-      />
-    )
-  }
-  <slot />
+  {entry.hasMath && <link slot="head" rel="stylesheet" href={katexStylesheet} />}
+  <Container class="py-12 md:py-16">
+    <EntryHeader entry={entry} />
+    <TableOfContents headings={headings} />
+    <Prose as="article" class="mt-10" data-pagefind-body data-pagefind-meta={`title:${entry.data.title}`}>
+      <slot />
+    </Prose>
+    <EntryFooter entry={entry} />
+  </Container>
 </BaseLayout>

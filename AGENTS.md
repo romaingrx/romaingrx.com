@@ -39,7 +39,7 @@ The goal of the codebase is a site that is clean, simple, and light. Every rule 
 - **Choose the simplest implementation that meets the current need.** Do not design for needs that do not exist yet.
 - **Do not keep backward compatibility.** Delete replaced code in the same change. Do not keep aliases, shims, or re-exports for old paths.
 - **SOLID and DRY.** One responsibility per file. When two files share markup or logic, extract it before you add a third copy. Search `src/components/ui/`, `src/components/patterns/` and `src/lib/` before you write something generic.
-- **Blog posts and notes are the same kind of entry.** Code that works for one must work for both, with the collection as a parameter. Do not fork a `note/` copy of a `blog/` component.
+- **Blog posts and notes are the same kind of entry.** Code that works for one must work for both, with the collection as a parameter. Do not fork a component per collection.
 - **Fail loudly.** Throw on missing or unexpected data at build time. Do not return empty strings or silent defaults.
 - **Ship no JS by default.** Use an Astro component. Use a React island (`client:visible`) only for real interaction.
 - **Prefer a maintained library to custom code**, but add a dependency only when it removes more code than it adds.
@@ -64,9 +64,8 @@ Each layer imports only from its own layer or a lower one. Never import upward.
 Feature folders:
 
 - `site/` — header, footer, navigation, search, theme toggle, logo.
-- `entry/` — parts shared by blog posts and notes: footer, related entries, share links, resources, authors, comments.
-- `blog/`, `note/` — parts used by one collection only.
-- `home/`, `about/` — sections of one page.
+- `entry/` — the parts of a blog post or a note: list, header, contents, footer, comments.
+- `about/` — sections of one page.
 - `mdx/` — building blocks for MDX authors, registered in `mdx/index.ts`.
 - `widgets/` — React islands that entries import (charts, sliders, playback).
 
@@ -80,7 +79,15 @@ The `site-structure` skill has the decision table for where a new file goes.
 - Primitives are Astro components and ship no JS. Styles live in `variants.ts` (CVA), so a React twin (`button.tsx`, `card.tsx`) can share them.
 - Every primitive sets `data-slot`. Compose with `cn()` and the `class` prop. Do not add a variant for a one-off change.
 - Use `Text`/`Heading` for typography and `Stack`/`Grid`/`Container` for layout. Do not repeat utility strings.
-- Hover cards, tooltips, carousels and dialogs are CSS or a small inline script, not React.
+- Carousels and dialogs are native elements with a small inline script, not React.
+
+## Look
+
+- One column. Every page, the header and the footer use `Container`, which has one width.
+- Text before boxes. Show entries as rows of title and date. Do not add cards, badges, gradients or shadows to site pages.
+- Fira Code is the only web font. Article text uses the system sans.
+- An interaction must work with a keyboard. Do not put content or links behind hover.
+- Text meets WCAG AA contrast in both themes. `--primary` is too light for text on the light background. Use `--link`.
 
 ## MDX and islands
 

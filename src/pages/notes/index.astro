@@ -1,9 +1,10 @@
 ---
 import EntryListLayout from '@/layouts/entry-list-layout.astro';
+import { getEntries } from '@/lib/collections';
 ---
 
 <EntryListLayout
-  collection="note"
   title="Notes"
   description="Collection of notes, thoughts, and documentation on various topics. Notes are usually short thoughts, ideas, tricks, or documentation on a specific topic."
+  entries={await getEntries('note')}
 />

@@ -19,16 +19,16 @@ const { variant, title, icon, class: className, ...props } = Astro.props;
     title && (
       <div
         data-slot="alert-title"
-        class="col-start-2 mb-4 flex min-h-4 items-end gap-2 font-medium tracking-tight"
+        class="col-start-2 mb-2 flex items-center gap-2"
       >
         {icon && <Icon name={icon} class="size-4" />}
-        <span class="text-md font-semibold">{title}</span>
+        <span class="font-semibold">{title}</span>
       </div>
     )
   }
   <div
     data-slot="alert-description"
-    class="col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground [&_p]:mb-0 [&_p]:leading-relaxed [&_p:not(:last-child)]:mb-3"
+    class="col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground leading-relaxed [&_p]:mb-0 [&_p:not(:last-child)]:mb-3 [&>:first-child]:mt-0 [&>:last-child]:mb-0"
   >
     <slot />
   </div>

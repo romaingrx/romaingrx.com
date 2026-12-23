@@ -1,85 +1,69 @@
 ---
-import { Icon } from 'astro-icon/components';
-import { Card } from '@/components/ui/card';
-import { Heading } from '@/components/ui/text';
+import { SectionHeader } from '@/components/patterns/section-header';
+import { Link } from '@/components/ui/link';
+import { categories as categoryLabels } from '@/configs/categories';
 import { routes } from '@/configs/routes';
-import { tagPath, type Entry } from '@/lib/collections';
+import { getRelated, tagPath, type Entry } from '@/lib/collections';
 import { formatDate } from '@/lib/format';
 import Comments from './comments.astro';
-import DiscussOn from './discuss-on.astro';
-import RelatedEntries from './related-entries.astro';
-import ResourceList from './resource-list.astro';
-import TaxonomyBadge from './taxonomy-badge.astro';
+import EntryList from './entry-list.astro';
 
 interface Props {
   entry: Entry;
 }
 
 const { entry } = Astro.props;
-const { tags, updated_date } = entry.data;
+const { tags, updated_date, x_thread_id, bsky_thread_id } = entry.data;
 const categories = 'categories' in entry.data ? entry.data.categories : [];
-const hasMetadata = [entry.resources.length, tags.length, categories.length, updated_date].some(Boolean);
+
+const topics = [
+  ...categories.map((category) => ({
+    label: categoryLabels[category],
+    href: routes.blogCategory(category),
+  })),
+  ...tags.map((tag) => ({ label: tag, href: tagPath(entry.collection, tag) })),
+];
+const threads = [
+  { label: 'X', href: x_thread_id },
+  { label: 'Bluesky', href: bsky_thread_id },
+].filter((thread): thread is { label: string; href: string } => thread.href !== undefined);
+
+const related = await getRelated(entry);
 ---
 
-<footer class="mt-16 flex flex-col gap-8">
-  <hr />
-
-  <DiscussOn entry={entry} />
+<footer class="mt-16 flex flex-col gap-12 border-t pt-8">
+  <div class="flex flex-col gap-2 text-sm text-muted-foreground">
+    {
+      topics.length > 0 && (
+        <p class="flex flex-wrap gap-x-3 gap-y-1">
+          <span>Filed under</span>
+          {topics.map((topic) => (
+            <Link href={topic.href}>{topic.label}</Link>
+          ))}
+        </p>
+      )
+    }
+    {
+      threads.length > 0 && (
+        <p class="flex flex-wrap gap-x-3 gap-y-1">
+          <span>Discuss on</span>
+          {threads.map((thread) => (
+            <Link href={thread.href}>{thread.label}</Link>
+          ))}
+        </p>
+      )
+    }
+    {updated_date && <p>Last updated on {formatDate(updated_date)}</p>}
+  </div>
 
   {
-    hasMetadata && (
-      <Card class="block rounded-lg p-6">
-        <div class="space-y-6">
-          <div class="space-y-4">
-            {entry.resources.length > 0 && (
-              <div class="space-y-3">
-                <Heading level={3} size="label" class="font-medium text-muted-foreground">
-                  Resources
-                </Heading>
-                <ResourceList resources={entry.resources} />
-              </div>
-            )}
-            {tags.length > 0 && (
-              <div class="space-y-3">
-                <Heading level={3} size="label" class="font-medium text-muted-foreground">
-                  Tags
-                </Heading>
-                <div class="flex flex-wrap gap-2">
-                  {tags.map((tag) => (
-                    <TaxonomyBadge kind="tag" label={tag} href={tagPath(entry.collection, tag)} />
-                  ))}
-                </div>
-              </div>
-            )}
-            {categories.length > 0 && (
-              <div class="space-y-3">
-                <Heading level={3} size="label" class="font-medium text-muted-foreground">
-                  Categories
-                </Heading>
-                <div class="flex flex-wrap gap-2">
-                  {categories.map((category) => (
-                    <TaxonomyBadge kind="category" label={category} href={routes.blogCategory(category)} />
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-          {updated_date && (
-            <div class="text-muted-foreground flex items-center gap-2 text-sm">
-              <Icon name="mdi:calendar-clock" class="size-4" />
-              <span>Last updated on {formatDate(updated_date)}</span>
-            </div>
-          )}
-        </div>
-      </Card>
+    related.length > 0 && (
+      <section>
+        <SectionHeader title="Read next" class="mb-4" />
+        <EntryList entries={related} />
+      </section>
     )
   }
 
-  <div class="mb-16">
-    <RelatedEntries entry={entry} />
-  </div>
-
-  <div class="my-8">
-    <Comments />
-  </div>
+  <Comments />
 </footer>

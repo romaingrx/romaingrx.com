@@ -4,7 +4,7 @@ import { Heading } from '@/components/ui/text';
 import type { HeadingVariants } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 
-/** A section title with an optional "View all" style link on the right. */
+/** A section title with an optional link to the full listing on the right. */
 interface Props {
   title: string;
   size?: HeadingVariants['size'];
@@ -20,7 +20,7 @@ const { title, size = 'subsection', action, class: className } = Astro.props;
   {
     action && (
       <Link href={action.href} variant="muted" class="text-sm">
-        {action.label} &rarr;
+        {action.label}&nbsp;<span aria-hidden="true">&rarr;</span>
       </Link>
     )
   }

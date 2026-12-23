@@ -1,0 +1,23 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { buildToc } from '@/lib/toc';
+import TocList from './toc-list.astro';
+
+/** A collapsed outline above the article. Entries with fewer than three sections do not need one. */
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const toc = buildToc(Astro.props.headings);
+---
+
+{
+  toc.length >= 3 && (
+    <details class="mt-8 border-y py-3 text-sm">
+      <summary class="cursor-pointer font-medium">Contents</summary>
+      <nav aria-label="Table of contents" class="pt-2">
+        <TocList headings={toc} />
+      </nav>
+    </details>
+  )
+}

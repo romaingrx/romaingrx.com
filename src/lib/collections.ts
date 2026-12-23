@@ -18,6 +18,7 @@ export type Entry<C extends Collection = Collection> = Omit<CollectionEntry<C>, 
   authors: Author[];
   resources: Resource[];
   readingTime: string;
+  hasMath: boolean;
   slug: string;
   path: string;
   url: string;
@@ -61,7 +62,8 @@ async function loadEntries<C extends Collection>(collection: C): Promise<Entry<C
           ...resource,
           value: resolveResourceValue(resource.value, { collection, entryId: entry.id }),
         })),
-        readingTime: remarkPluginFrontmatter?.minutesRead ?? '1 min read',
+        readingTime: remarkPluginFrontmatter.minutesRead,
+        hasMath: remarkPluginFrontmatter.hasMath,
         slug,
         path,
         url: getAbsoluteUrl(path, new URL(site.url)),
@@ -91,15 +93,12 @@ export async function getCategories(): Promise<Category[]> {
 
 /**
  * Up to `limit` entries to read next: the post's own `related_posts` first, then
- * entries that share a tag. With none, the previous and next entries by date.
+ * entries that share a tag. With none, the entries right before and after by date.
  */
 export async function getRelated<C extends Collection>(
   entry: Entry<C>,
   limit = 3,
-): Promise<
-  | { kind: 'related'; entries: Entry<C>[] }
-  | { kind: 'adjacent'; previous?: Entry<C>; next?: Entry<C> }
-> {
+): Promise<Entry<C>[]> {
   const all = await getEntries(entry.collection as C);
   const picked = 'related_posts' in entry.data ? entry.data.related_posts.map(({ id }) => id) : [];
   const explicit = picked.flatMap((id) => all.filter((other) => other.id === id));
@@ -109,9 +108,9 @@ export async function getRelated<C extends Collection>(
       !picked.includes(other.id) &&
       other.data.tags.some((tag) => entry.data.tags.includes(tag)),
   );
-  const entries = [...explicit, ...byTag].slice(0, limit);
-  if (entries.length > 0) return { kind: 'related', entries };
+  const related = [...explicit, ...byTag].slice(0, limit);
+  if (related.length > 0) return related;
 
   const index = all.findIndex((other) => other.id === entry.id);
-  return { kind: 'adjacent', previous: all[index + 1], next: all[index - 1] };
+  return [all[index - 1], all[index + 1]].filter((other) => other !== undefined);
 }

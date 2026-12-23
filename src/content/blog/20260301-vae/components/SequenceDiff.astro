@@ -14,10 +14,10 @@ const rows = reconstructions
       chars: buildSequenceDiffPositions(recon.original, recon.reconstructed),
       statusClass:
         pct >= 80
-          ? 'bg-status-success/15 text-status-success'
+          ? 'text-status-success'
           : pct >= 50
-            ? 'bg-status-warning/15 text-status-warning'
-            : 'bg-status-error/15 text-status-error',
+            ? 'text-status-warning'
+            : 'text-status-error',
     };
   });
 const mismatchClass = 'font-semibold text-status-error underline decoration-2 underline-offset-1';
@@ -36,9 +36,9 @@ const mismatchClass = 'font-semibold text-status-error underline decoration-2 un
   </Text>
   {
     rows.map((row) => (
-      <div class="rounded-lg border border-border bg-muted/30 p-3">
+      <div class="rounded-lg border p-3">
         <div class="mb-2">
-          <Badge class={row.statusClass}>{row.pct}% match</Badge>
+          <Badge variant="outline" class={row.statusClass}>{row.pct}% match</Badge>
         </div>
         <div
           class="flex flex-wrap items-start gap-x-1 font-mono text-xs leading-5"

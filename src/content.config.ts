@@ -50,18 +50,15 @@ const author = defineCollection({
 
 const blog = defineCollection({
   loader: glob({ pattern: '*/*.{md,mdx}', base: './src/content/blog' }),
-  schema: ({ image }) =>
-    baseContentSchema
-      .extend({
-        description: z.string(),
-        cover: image().optional(),
-        categories: z.array(z.enum(categoryIds)).default([]),
-        related_posts: z.array(reference('blog')).default([]),
-        bibliography: z.union([z.string(), z.array(z.string())]).optional(),
-        csl: z.enum(['apa', 'chicago', 'mla', 'vancouver', 'harvard1']).optional(),
-        citationStyle: z.enum(['default', 'minimal', 'academic']).optional(),
-      })
-      .strict(),
+  schema: baseContentSchema
+    .extend({
+      description: z.string(),
+      categories: z.array(z.enum(categoryIds)).default([]),
+      related_posts: z.array(reference('blog')).default([]),
+      bibliography: z.union([z.string(), z.array(z.string())]).optional(),
+      csl: z.enum(['apa', 'chicago', 'mla', 'vancouver', 'harvard1']).optional(),
+    })
+    .strict(),
 });
 
 export const timelineSchema = z

@@ -1,0 +1,37 @@
+---
+import { Heading, Text } from '@/components/ui/text';
+import { Time } from '@/components/ui/time';
+import type { Entry } from '@/lib/collections';
+
+/** Posts or notes as plain rows: title, date, and optionally the description. */
+interface Props {
+  entries: Entry[];
+  descriptions?: boolean;
+  /** Outline level of the titles: 2 on listing pages, 3 under a section heading. */
+  headingLevel?: 2 | 3;
+}
+
+const { entries, descriptions = false, headingLevel = 3 } = Astro.props;
+---
+
+<ul class:list={['flex flex-col', descriptions ? 'gap-8' : 'gap-4']}>
+  {
+    entries.map((entry) => (
+      <li>
+        <div class="flex flex-col gap-x-6 sm:flex-row sm:items-baseline sm:justify-between">
+          <Heading level={headingLevel} size="card" class="font-medium">
+            <a href={entry.path} class="underline-offset-4 hover:underline">
+              {entry.data.title}
+            </a>
+          </Heading>
+          <Time date={entry.data.published_date} class="text-sm" />
+        </div>
+        {descriptions && entry.data.description && (
+          <Text size="sm" tone="muted" leading="relaxed" class="mt-1">
+            {entry.data.description}
+          </Text>
+        )}
+      </li>
+    ))
+  }
+</ul>

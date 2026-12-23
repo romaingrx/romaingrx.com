@@ -42,10 +42,9 @@ export const textVariants = cva('', {
 export const headingVariants = cva('tracking-tight', {
   variants: {
     size: {
-      display: 'text-4xl font-bold sm:text-5xl',
-      page: 'text-3xl font-bold sm:text-4xl',
-      section: 'text-2xl font-semibold',
-      subsection: 'text-xl font-semibold',
+      page: 'text-2xl font-semibold sm:text-3xl',
+      section: 'text-xl font-semibold',
+      subsection: 'text-lg font-semibold',
       card: 'text-base leading-snug font-semibold',
       label: 'text-sm font-semibold tracking-normal',
     },

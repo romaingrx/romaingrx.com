@@ -13,8 +13,6 @@ export const gridVariants = cva('grid grid-cols-1', {
       2: 'gap-2',
       4: 'gap-4',
       6: 'gap-6',
-      /** Card lists: wide gutters, generous rows. */
-      cards: 'gap-x-8 gap-y-10',
       16: 'gap-16',
     },
   },
