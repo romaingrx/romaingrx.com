@@ -1,9 +1,9 @@
 ---
 import type { ImageMetadata } from 'astro';
-import { Icon } from 'astro-icon/components';
 import { Image } from 'astro:assets';
 import { cn } from '@/lib/utils';
 
+/** A figure that opens full screen on click. */
 interface Props {
   src?: ImageMetadata;
   html?: string;
@@ -17,79 +17,41 @@ interface Props {
 const { src, html, alt = 'Image', caption, className, width, height } = Astro.props;
 ---
 
-<figure class={cn('image-viewer group my-6', className)}>
-  <div class="relative cursor-zoom-in" data-image-trigger>
+<figure class={cn('my-6', className)}>
+  <div class="relative">
     {
       html ? (
-        <div class="w-full [&>svg]:h-auto [&>svg]:w-full" set:html={html} />
+        <div role="img" aria-label={alt} class="[&>svg]:h-auto [&>svg]:w-full" set:html={html} />
       ) : src ? (
         <Image src={src} alt={alt} width={width} height={height} class="h-auto w-full" />
       ) : null
     }
-    <div
-      class="absolute inset-0 rounded-lg opacity-0 ring-1 ring-current/5 transition-opacity duration-200 group-hover:opacity-100"
-    >
-    </div>
-  </div>
-
-  {
-    caption && (
-      <figcaption class="text-muted-foreground mt-3 text-center text-sm">{caption}</figcaption>
-    )
-  }
-
-  <!-- Lightbox -->
-  <div
-    class="image-lightbox fixed inset-0 z-50 hidden cursor-zoom-out items-center justify-center bg-black/80 backdrop-blur-sm"
-    data-image-lightbox
-  >
     <button
-      class="absolute top-4 right-4 text-white/60 transition-colors hover:text-white"
-      aria-label="Close"
-      data-image-close
-    >
-      <Icon name="lucide:x" class="size-5" />
-    </button>
-    <div class="max-h-[90vh] max-w-[90vw] p-8">
-      {
-        html ? (
-          <div class="[&>svg]:max-h-[85vh] [&>svg]:w-auto [&>svg]:max-w-[85vw]" set:html={html} />
-        ) : src ? (
-          <Image src={src} alt={alt} class="max-h-[85vh] w-auto max-w-[85vw] object-contain" />
-        ) : null
-      }
-    </div>
+      type="button"
+      class="absolute inset-0 cursor-zoom-in!"
+      aria-label={`Enlarge: ${alt}`}
+      data-zoom></button>
   </div>
+  {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.image-viewer').forEach((viewer) => {
-      const trigger = viewer.querySelector('[data-image-trigger]');
-      const lightbox = viewer.querySelector('[data-image-lightbox]') as HTMLElement;
-      const closeBtn = viewer.querySelector('[data-image-close]');
-      if (!trigger || !lightbox) return;
+  // One native dialog for the page. It gets a copy of the figure on open, so a
+  // large inline SVG is not in the HTML twice.
+  const dialog = document.createElement('dialog');
+  dialog.className =
+    'm-auto max-h-none max-w-none cursor-zoom-out rounded-md bg-background p-4 text-foreground backdrop:bg-black/80 [&_:is(img,svg)]:h-auto [&_:is(img,svg)]:max-h-[85vh] [&_:is(img,svg)]:w-[85vw] [&_:is(img,svg)]:object-contain';
+  dialog.addEventListener('click', () => dialog.close());
+  document.body.append(dialog);
 
-      const open = () => {
-        lightbox.classList.remove('hidden');
-        lightbox.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      };
-
-      const close = () => {
-        lightbox.classList.add('hidden');
-        lightbox.classList.remove('flex');
-        document.body.style.overflow = '';
-      };
-
-      trigger.addEventListener('click', open);
-      closeBtn?.addEventListener('click', close);
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) close();
-      });
-      lightbox.addEventListener('keydown', (e) => {
-        if ((e as KeyboardEvent).key === 'Escape') close();
-      });
+  for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-zoom]')) {
+    trigger.addEventListener('click', () => {
+      const close = document.createElement('button');
+      close.className = 'fixed top-4 right-4 rounded-md bg-background px-3 py-2 text-sm underline';
+      close.textContent = 'Close';
+      dialog.setAttribute('aria-label', trigger.getAttribute('aria-label') ?? 'Image');
+      dialog.replaceChildren(trigger.previousElementSibling!.cloneNode(true), close);
+      dialog.showModal();
     });
-  });
+  }
 </script>

@@ -2,21 +2,22 @@ type Slugged = { slug: string };
 
 export const routes = {
   home: '/',
-  about: '/about',
-  contact: '/contact',
+  about: '/about/',
+  contact: '/contact/',
 
-  blogs: '/blog',
-  blog: ({ slug }: Slugged) => `/blog/${slug}`,
-  blogTag: (tag: string) => `/blog/tag/${tag}`,
-  blogCategory: (category: string) => `/blog/category/${category}`,
+  blogs: '/blog/',
+  blog: ({ slug }: Slugged) => `/blog/${slug}/`,
+  blogTag: (tag: string) => `/blog/tag/${tag}/`,
+  blogCategory: (category: string) => `/blog/category/${category}/`,
 
-  notes: '/notes',
-  note: ({ slug }: Slugged) => `/notes/${slug}`,
-  noteTag: (tag: string) => `/notes/tag/${tag}`,
+  notes: '/notes/',
+  note: ({ slug }: Slugged) => `/notes/${slug}/`,
+  noteTag: (tag: string) => `/notes/tag/${tag}/`,
+
+  rss: '/rss.xml',
 } as const;
 
 export const navigation = [
-  { name: 'Home', href: routes.home },
   { name: 'Blog', href: routes.blogs },
   { name: 'Notes', href: routes.notes },
   { name: 'About', href: routes.about },
@@ -24,5 +25,5 @@ export const navigation = [
 ] as const;
 
 export function isActivePath(href: string, pathname: string): boolean {
-  return href === routes.home ? pathname === routes.home : pathname.startsWith(href);
+  return pathname.startsWith(href);
 }

@@ -1,0 +1,29 @@
+@reference "./globals.css";
+
+.search-dialog {
+  @apply mx-auto mt-[12vh] w-[calc(100%-2rem)] max-w-xl rounded-md border bg-popover p-4 text-popover-foreground backdrop:bg-black/50;
+}
+
+#search-input {
+  @apply w-full border-b bg-transparent py-2 outline-none focus-visible:border-foreground;
+}
+
+#search-status {
+  @apply pt-3 text-xs text-muted-foreground;
+}
+
+#search-results {
+  @apply max-h-[50vh] overflow-y-auto;
+}
+
+#search-results a {
+  @apply flex flex-col gap-0.5 rounded-xs px-2 py-2 text-sm -outline-offset-2 hover:bg-muted;
+}
+
+#search-results span {
+  @apply line-clamp-2 text-xs text-muted-foreground;
+}
+
+#search-results mark {
+  @apply bg-transparent font-semibold text-foreground;
+}

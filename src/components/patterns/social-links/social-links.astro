@@ -16,13 +16,14 @@ interface Props {
 const { links, iconClass = 'size-5', class: className } = Astro.props;
 ---
 
-<div data-slot="social-links" class={cn('flex flex-wrap items-center gap-3', className)}>
+<div data-slot="social-links" class={cn('-mx-1 flex flex-wrap items-center gap-1', className)}>
   {
     links.map((link) => (
       <Link
         href={link.url}
         external
         variant="muted"
+        class="p-1"
         aria-label={link.label}
       >
         <Icon name={platforms_info[link.platform].icon_name} class={iconClass} />

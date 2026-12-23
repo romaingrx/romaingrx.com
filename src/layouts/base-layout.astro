@@ -3,6 +3,8 @@ import '@/styles/globals.css';
 import { Font } from 'astro:assets';
 import Footer from '@/components/site/footer.astro';
 import Header from '@/components/site/header.astro';
+import { routes } from '@/configs/routes';
+import { site } from '@/configs/site';
 
 interface Props {
   title: string;
@@ -11,17 +13,18 @@ interface Props {
 }
 
 const { title, description, ogImage = '/og-image.png' } = Astro.props;
+const pageTitle = title === site.title ? title : `${title} · ${site.title}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(ogImage, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <!-- Apply the saved theme before first paint to avoid a light flash. -->
     <script is:inline>
-      (() => {
+      window.applyTheme = () => {
         let preference = 'system';
         try {
           const stored = localStorage.getItem('theme');
@@ -32,16 +35,19 @@ const ogImageURL = new URL(ogImage, Astro.site);
           (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
         document.documentElement.dataset.theme = preference;
-      })();
+      };
+      window.applyTheme();
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', window.applyTheme);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href={routes.rss} />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
@@ -55,20 +61,20 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={ogImageURL} />
     <Font cssVariable="--font-fira-code" preload />
-    <Font cssVariable="--font-fira-sans" preload />
 
     <slot name="head" />
   </head>
-  <body
-    class="bg-background relative min-h-screen w-screen"
-    style="font-family: var(--font-fira-code)"
-  >
-    <div class="relative z-10 flex min-h-screen flex-col">
-      <Header />
-      <main class="flex-1">
-        <slot />
-      </main>
-      <Footer />
-    </div>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="bg-background text-foreground sr-only z-[60] rounded-md px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

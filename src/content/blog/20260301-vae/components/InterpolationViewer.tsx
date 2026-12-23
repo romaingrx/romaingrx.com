@@ -92,13 +92,13 @@ function StepViewer({ interp }: { interp: Interpolation }) {
       <div className="grid grid-cols-2 gap-2 text-xs">
         <div className="space-y-0.5">
           <div className="font-medium text-muted-foreground">Start</div>
-          <div className="font-mono leading-relaxed break-all text-muted-foreground/60">
+          <div className="font-mono leading-relaxed break-all text-muted-foreground">
             {interp.start}
           </div>
         </div>
         <div className="space-y-0.5">
           <div className="font-medium text-muted-foreground">End</div>
-          <div className="font-mono leading-relaxed break-all text-muted-foreground/60">
+          <div className="font-mono leading-relaxed break-all text-muted-foreground">
             {interp.end}
           </div>
         </div>

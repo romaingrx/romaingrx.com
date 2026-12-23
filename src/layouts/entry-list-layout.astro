@@ -1,0 +1,23 @@
+---
+import EntryList from '@/components/entry/entry-list.astro';
+import { PageHeader } from '@/components/patterns/page-header';
+import { Container } from '@/components/ui/container';
+import type { Entry } from '@/lib/collections';
+import BaseLayout from './base-layout.astro';
+
+/** A listing of posts or notes. */
+interface Props {
+  title: string;
+  description: string;
+  entries: Entry[];
+}
+
+const { title, description, entries } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <Container class="py-12 md:py-16">
+    <PageHeader title={title} class="mb-10" />
+    <EntryList entries={entries} descriptions headingLevel={2} />
+  </Container>
+</BaseLayout>

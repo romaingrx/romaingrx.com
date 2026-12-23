@@ -8,6 +8,11 @@
  * then let overflow-x: auto provide a local scrollbar for wide equations.
  */
 
+/* Contains KaTeX's absolutely positioned MathML, which widens the page otherwise. */
+.prose .katex {
+  position: relative;
+}
+
 .prose .katex-display {
   width: 100%;
   overflow-x: auto;

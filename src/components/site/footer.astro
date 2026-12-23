@@ -1,21 +1,20 @@
 ---
 import { SocialLinks } from '@/components/patterns/social-links';
 import { Container } from '@/components/ui/container';
+import { Link } from '@/components/ui/link';
 import { Text } from '@/components/ui/text';
+import { routes } from '@/configs/routes';
+import { site } from '@/configs/site';
 import { socialLinks } from '@/configs/social';
 
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="w-full border-t border-accent bg-primary/10 py-6">
-  <Container class="flex flex-col items-center justify-between gap-4 md:flex-row">
-    <SocialLinks
-      links={socialLinks}
-      iconClass="size-6"
-      class="justify-center gap-x-6 gap-y-2 md:order-2"
-    />
-    <Text size="sm" tone="muted" class="text-center leading-5 md:order-1">
-      Made with ❤️‍🔥 by romaingrx. &copy; {currentYear}. All rights reserved.
+<footer>
+  <Container class="flex flex-wrap items-center justify-between gap-4 py-8">
+    <Text size="sm" tone="muted">
+      &copy; {`${currentYear} ${site.author}`} &middot; <Link href={routes.rss} variant="muted">RSS</Link>
     </Text>
+    <SocialLinks links={socialLinks} />
   </Container>
 </footer>

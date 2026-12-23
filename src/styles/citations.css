@@ -1,48 +1,16 @@
 @reference "./globals.css";
 
-/* Citation and Bibliography Styling */
-
-/* Inline citation styling */
-.citation-inline {
-  @apply font-medium text-primary/80 transition-all duration-200 hover:text-primary;
-}
-
-/* Bibliography section styling */
-.references-section {
-  @apply relative mt-16;
-}
-
-.references-section::before {
-  @apply absolute -top-8 left-0 h-px w-full bg-gradient-to-r from-transparent via-border to-transparent;
-  content: '';
-}
-
-.references-section h1,
-.references-section h2 {
-  @apply mb-8 text-3xl font-bold tracking-tight text-foreground;
-  @apply relative after:absolute after:bottom-0 after:left-0 after:h-1 after:w-12 after:rounded-full after:bg-accent;
-  @apply pb-3;
-}
-
-/* Auto-generated references heading */
-/* .references-heading {} */
-
-/* CSL bibliography styling */
 .csl-bib-body {
-  @apply mt-8 space-y-0;
-  counter-reset: citation-counter;
+  counter-reset: citation;
 }
 
 .csl-entry {
-  @apply text-sm leading-relaxed text-foreground;
-  @apply border-l-2 border-l-border/30 px-4 py-3;
-  @apply transition-all duration-200 ease-out;
-  @apply relative pl-12;
-  counter-increment: citation-counter;
+  @apply relative pb-3 pl-8 text-sm leading-relaxed text-muted-foreground;
+  counter-increment: citation;
+  overflow-wrap: anywhere;
 }
 
-/* Numbering for bibliography entries with more space */
 .csl-entry::before {
-  content: counter(citation-counter) '.';
-  @apply absolute top-4 left-4 text-xs font-bold text-primary; /* Moved further right */
+  @apply absolute left-0;
+  content: counter(citation) '.';
 }

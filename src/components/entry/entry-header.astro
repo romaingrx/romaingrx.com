@@ -1,0 +1,33 @@
+---
+import { PageHeader } from '@/components/patterns/page-header';
+import { Link } from '@/components/ui/link';
+import { Time } from '@/components/ui/time';
+import type { Entry } from '@/lib/collections';
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const authors = entry.authors.map((author) => author.data.name).join(', ');
+---
+
+<PageHeader title={entry.data.title} description={entry.data.description}>
+  <p class="text-sm text-muted-foreground">
+    {authors} &middot; <Time date={entry.data.published_date} class="text-sm" /> &middot; {entry.readingTime}
+  </p>
+  {
+    entry.resources.length > 0 && (
+      <ul aria-label="Resources" class="flex flex-col gap-1 text-sm text-muted-foreground">
+        {entry.resources.map((resource) => (
+          <li>
+            <Link href={resource.value} class="text-link">
+              {resource.title}
+            </Link>
+            {resource.description && <span> &mdash; {resource.description}</span>}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</PageHeader>

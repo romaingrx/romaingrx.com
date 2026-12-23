@@ -1,0 +1,29 @@
+---
+import type { Heading } from '@/lib/toc';
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<ul>
+  {
+    headings.map((heading) => (
+      <li>
+        <a
+          href={`#${heading.slug}`}
+          class="block py-1 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+        >
+          {heading.text}
+        </a>
+        {heading.subheadings.length > 0 && (
+          <div class="pl-4">
+            <Astro.self headings={heading.subheadings} />
+          </div>
+        )}
+      </li>
+    ))
+  }
+</ul>

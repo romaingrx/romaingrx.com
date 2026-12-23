@@ -2,7 +2,7 @@
 import { Heading, Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 
-/** The one `h1` of a listing or static page, with its lead paragraph. */
+/** The one `h1` of a page, with its lead paragraph. */
 interface Props {
   title: string;
   description?: string;
@@ -16,7 +16,7 @@ const { title, description, class: className } = Astro.props;
   <Heading level={1}>{title}</Heading>
   {
     description && (
-      <Text size="xl" tone="muted">
+      <Text tone="muted" leading="relaxed">
         {description}
       </Text>
     )

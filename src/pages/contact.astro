@@ -15,14 +15,14 @@ const description =
 ---
 
 <BaseLayout title={title} description={description}>
-  <Container as="section" size="content" class="max-w-2xl py-16 md:py-24">
-    <PageHeader title={title} class="mb-6" />
-    <Text size="lg" tone="muted">
-      Have an interesting idea or project? I'm always open to a conversation.
-    </Text>
-    <Text tone="muted" class="mt-3 mb-8">
+  <Container class="flex flex-col gap-6 py-12 md:py-16">
+    <PageHeader
+      title={title}
+      description="Have an interesting idea or project? I'm always open to a conversation."
+    />
+    <Text tone="muted">
       I also take on consulting work in machine learning and full-stack applications.
     </Text>
-    <Link href={linkedIn.url}>Message me on LinkedIn</Link>
+    <p><Link href={linkedIn.url}>Message me on LinkedIn</Link></p>
   </Container>
 </BaseLayout>
