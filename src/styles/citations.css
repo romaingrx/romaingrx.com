@@ -17,15 +17,11 @@
   content: '';
 }
 
-.references-section h1,
 .references-section h2 {
   @apply mb-8 text-3xl font-bold tracking-tight text-foreground;
   @apply relative after:absolute after:bottom-0 after:left-0 after:h-1 after:w-12 after:rounded-full after:bg-accent;
   @apply pb-3;
 }
-
-/* Auto-generated references heading */
-/* .references-heading {} */
 
 /* CSL bibliography styling */
 .csl-bib-body {

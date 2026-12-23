@@ -1,0 +1,95 @@
+---
+import BlogCard from '@/components/blog/blog-card.astro';
+import NoteList from '@/components/note/note-list.astro';
+import { PageHeader } from '@/components/patterns/page-header';
+import { Container } from '@/components/ui/container';
+import { Grid } from '@/components/ui/grid';
+import { Text } from '@/components/ui/text';
+import { categories as categoryLabels, type Category } from '@/configs/categories';
+import { routes } from '@/configs/routes';
+import BaseLayout from './base-layout.astro';
+import {
+  getCategories,
+  getEntries,
+  getTags,
+  tagPath,
+  type BlogPost,
+  type Collection,
+  type Note,
+} from '@/lib/collections';
+import { cn } from '@/lib/utils';
+
+/** A collection's listing, filtered by at most one tag or (blog only) one category. */
+interface Props {
+  collection: Collection;
+  title: string;
+  description: string;
+  activeTag?: string;
+  activeCategory?: Category;
+}
+
+const { collection, title, description, activeTag, activeCategory } = Astro.props;
+const heading = collection === 'blog' ? 'Blog' : 'Notes';
+const indexPath = collection === 'blog' ? routes.blogs : routes.notes;
+
+const [all, tags, categories] = await Promise.all([
+  getEntries(collection),
+  getTags(collection),
+  collection === 'blog' ? getCategories() : Promise.resolve([]),
+]);
+const entries = all.filter(
+  (entry) =>
+    (!activeTag || entry.data.tags.includes(activeTag)) &&
+    (!activeCategory || ('categories' in entry.data && entry.data.categories.includes(activeCategory)))
+);
+
+const filterClass = (active: boolean) =>
+  cn(
+    'rounded-full px-3 py-1.5 text-sm font-medium transition-colors',
+    active ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+  );
+---
+
+<BaseLayout title={title} description={description}>
+  <Container size="content" class="py-12 md:py-20">
+    <PageHeader title={heading} />
+
+    <nav class="mt-6 flex flex-wrap items-center gap-2" aria-label={`Filter ${heading.toLowerCase()}`}>
+      <a href={indexPath} class={filterClass(!activeCategory && !activeTag)}>All</a>
+      {
+        categories.map((category) => (
+          <a
+            href={activeCategory === category ? indexPath : routes.blogCategory(category)}
+            class={filterClass(activeCategory === category)}
+          >
+            {categoryLabels[category]}
+          </a>
+        ))
+      }
+      {categories.length > 0 && <span class="mx-1 hidden text-border select-none sm:inline">|</span>}
+      {
+        tags.map((tag) => (
+          <a href={activeTag === tag ? indexPath : tagPath(collection, tag)} class={filterClass(activeTag === tag)}>
+            {tag}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="mt-10">
+      {
+        collection === 'note' ? (
+          <NoteList notes={entries as Note[]} />
+        ) : entries.length > 0 ? (
+          <Grid gap="cards">
+            {(entries as BlogPost[]).map((post) => (
+              <BlogCard post={post} />
+            ))}
+          </Grid>
+        ) : (
+          <Text tone="muted">No posts found.</Text>
+        )
+      }
+    </div>
+  </Container>
+</BaseLayout>

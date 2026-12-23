@@ -82,7 +82,7 @@ export const rehypeCitationRelative =
 function addReferencesHeading(tree) {
   const referencesHeading = {
     type: 'element',
-    tagName: 'h1',
+    tagName: 'h2',
     properties: {
       id: 'references',
       className: ['references-heading'],

@@ -2,6 +2,8 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 
 import { NODE_ENV } from 'astro:env/client';
 
+import type { Category } from '@/configs/categories';
+
 import { resolveResourceValue, type Resource } from '@/configs/resources';
 import { routes } from '@/configs/routes';
 import { site } from '@/configs/site';
@@ -83,7 +85,7 @@ export async function getTags(collection: Collection): Promise<string[]> {
   return [...new Set((await getEntries(collection)).flatMap((entry) => entry.data.tags))];
 }
 
-export async function getCategories(): Promise<string[]> {
+export async function getCategories(): Promise<Category[]> {
   return [...new Set((await getEntries('blog')).flatMap((post) => post.data.categories))];
 }
 

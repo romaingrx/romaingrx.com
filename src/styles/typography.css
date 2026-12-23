@@ -148,8 +148,6 @@
   @apply border-separate;
   border-spacing: 0;
   width: 100%;
-  margin-top: 2em;
-  margin-bottom: 2em;
   border-radius: 0.5rem;
   overflow: hidden;
   border: 1px solid var(--color-border);

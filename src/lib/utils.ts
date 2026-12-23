@@ -27,3 +27,16 @@ export function getAbsoluteUrl(path: string, siteUrl: URL, params?: Params): str
   }
   return url.toString();
 }
+
+/** Append `suffix` to every id in an SVG string and to the `#id` references that point at them. */
+export function suffixSvgIds(svg: string, suffix: string): string {
+  const ids = [...svg.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+  return ids.reduce(
+    (out, id) =>
+      out
+        .replaceAll(`id="${id}"`, `id="${id}${suffix}"`)
+        .replaceAll(`#${id})`, `#${id}${suffix})`)
+        .replaceAll(`href="#${id}"`, `href="#${id}${suffix}"`),
+    svg,
+  );
+}

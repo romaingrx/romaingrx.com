@@ -9,6 +9,7 @@ import Excalidraw from './excalidraw.astro';
 import Hidden from './hidden.astro';
 import img from './img.astro';
 import NumberCard from './number-card.astro';
+import table from './table.astro';
 import TODO from './todo.astro';
 import YouTube from './youtube.astro';
 
@@ -22,6 +23,7 @@ export const components = {
   Hidden,
   CommentSection,
   img,
+  table,
   Center,
   Accordion,
   YouTube,

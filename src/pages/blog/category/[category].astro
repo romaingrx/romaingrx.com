@@ -1,18 +1,18 @@
 ---
-import BlogListLayout from '@/layouts/blog-list-layout.astro';
-import { getCategories, getEntries } from '@/lib/collections';
+import { categories } from '@/configs/categories';
+import EntryListLayout from '@/layouts/entry-list-layout.astro';
+import { getCategories } from '@/lib/collections';
 
 export async function getStaticPaths() {
   return (await getCategories()).map((category) => ({ params: { category } }));
 }
 
-const { category } = Astro.params;
-const posts = (await getEntries('blog')).filter((post) => post.data.categories.includes(category));
+const { category } = Astro.params as { category: keyof typeof categories };
 ---
 
-<BlogListLayout
-  title="Blog"
-  description={`Blog posts in the ${category} category.`}
-  posts={posts}
+<EntryListLayout
+  collection="blog"
+  title={`${categories[category]} posts`}
+  description={`Blog posts in the ${categories[category]} category.`}
   activeCategory={category}
 />

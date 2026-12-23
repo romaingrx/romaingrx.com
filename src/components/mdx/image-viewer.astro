@@ -2,7 +2,7 @@
 import type { ImageMetadata } from 'astro';
 import { Icon } from 'astro-icon/components';
 import { Image } from 'astro:assets';
-import { cn } from '@/lib/utils';
+import { cn, suffixSvgIds } from '@/lib/utils';
 
 interface Props {
   src?: ImageMetadata;
@@ -53,7 +53,7 @@ const { src, html, alt = 'Image', caption, className, width, height } = Astro.pr
     <div class="max-h-[90vh] max-w-[90vw] p-8">
       {
         html ? (
-          <div class="[&>svg]:max-h-[85vh] [&>svg]:w-auto [&>svg]:max-w-[85vw]" set:html={html} />
+          <div class="[&>svg]:max-h-[85vh] [&>svg]:w-auto [&>svg]:max-w-[85vw]" set:html={suffixSvgIds(html, '-zoom')} />
         ) : src ? (
           <Image src={src} alt={alt} class="max-h-[85vh] w-auto max-w-[85vw] object-contain" />
         ) : null

@@ -1,13 +1,17 @@
 ---
-import BlogListLayout from '@/layouts/blog-list-layout.astro';
-import { getEntries, getTags } from '@/lib/collections';
+import EntryListLayout from '@/layouts/entry-list-layout.astro';
+import { getTags } from '@/lib/collections';
 
 export async function getStaticPaths() {
   return (await getTags('blog')).map((tag) => ({ params: { tag } }));
 }
 
 const { tag } = Astro.params;
-const posts = (await getEntries('blog')).filter((post) => post.data.tags.includes(tag));
 ---
 
-<BlogListLayout title="Blog" description={`Blog posts tagged with ${tag}.`} posts={posts} activeTag={tag} />
+<EntryListLayout
+  collection="blog"
+  title={`Posts tagged "${tag}"`}
+  description={`Blog posts tagged with ${tag}.`}
+  activeTag={tag}
+/>

@@ -3,6 +3,7 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+import { categoryIds } from './configs/categories';
 import { platforms_enum } from './configs/platforms';
 import { resource_schema } from './configs/resources';
 
@@ -18,7 +19,9 @@ const baseContentSchema = z.object({
   status: z.enum(['published', 'draft', 'archived']).default('draft'),
   published_date: z.date(),
   updated_date: z.date().optional(),
-  tags: z.array(z.string()).default([]),
+  tags: z
+    .array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use a lowercase hyphenated tag.'))
+    .default([]),
   resources: z.array(resource_schema).default([]),
   x_thread_id: z.url().optional(),
   bsky_thread_id: z.url().optional(),
@@ -52,7 +55,7 @@ const blog = defineCollection({
       .extend({
         description: z.string(),
         cover: image().optional(),
-        categories: z.array(z.string()).default([]),
+        categories: z.array(z.enum(categoryIds)).default([]),
         related_posts: z.array(reference('blog')).default([]),
         bibliography: z.union([z.string(), z.array(z.string())]).optional(),
         csl: z.enum(['apa', 'chicago', 'mla', 'vancouver', 'harvard1']).optional(),

@@ -29,70 +29,11 @@ import { Icon } from 'astro-icon/components';
 </button>
 
 <script>
-  type Theme = 'light' | 'dark' | 'system';
+  const next = { light: 'dark', dark: 'system', system: 'light' } as const;
 
-  // Function to get the stored theme preference
-  const getThemePreference = (): Theme => {
-    if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-      const theme = localStorage.getItem('theme');
-      if (theme === 'light' || theme === 'dark' || theme === 'system') {
-        return theme;
-      }
-    }
-    return 'system';
-  };
-
-  // Function to get the actual theme to apply (resolves 'system' to 'light' or 'dark')
-  const getAppliedTheme = (preference: Theme): 'light' | 'dark' => {
-    if (preference === 'system') {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    return preference;
-  };
-
-  // Function to apply the theme
-  const applyTheme = () => {
-    const preference = getThemePreference();
-    const appliedTheme = getAppliedTheme(preference);
-
-    // Apply dark class based on resolved theme
-    document.documentElement.classList.toggle('dark', appliedTheme === 'dark');
-
-    // Apply data attribute for icon display
-    document.documentElement.setAttribute('data-theme', preference);
-  };
-
-  // Function to handle theme toggle (cycles through: light -> dark -> system)
-  const handleToggleClick = () => {
-    const currentPreference = getThemePreference();
-    let newPreference: Theme;
-
-    // Cycle through themes
-    if (currentPreference === 'light') {
-      newPreference = 'dark';
-    } else if (currentPreference === 'dark') {
-      newPreference = 'system';
-    } else {
-      newPreference = 'light';
-    }
-
-    localStorage.setItem('theme', newPreference);
-    applyTheme();
-  };
-
-  // Apply theme on initial load
-  applyTheme();
-
-  // Listen for system theme changes
-  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  mediaQuery.addEventListener('change', () => {
-    // Only react to system changes if the user has 'system' preference
-    if (getThemePreference() === 'system') {
-      applyTheme();
-    }
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const current = document.documentElement.dataset.theme as keyof typeof next;
+    localStorage.setItem('theme', next[current]);
+    window.applyTheme();
   });
-
-  // Handle click events
-  const themeToggle = document.getElementById('theme-toggle');
-  themeToggle?.addEventListener('click', handleToggleClick);
 </script>

@@ -15,8 +15,9 @@ const description =
 ---
 
 <BaseLayout title={title} description={description}>
-  <Container as="section" size="content" class="max-w-2xl py-16 md:py-24">
+  <Container as="section" size="content" class="py-12 md:py-20">
     <PageHeader title={title} class="mb-6" />
+    <div class="max-w-2xl">
     <Text size="lg" tone="muted">
       Have an interesting idea or project? I'm always open to a conversation.
     </Text>
@@ -24,5 +25,6 @@ const description =
       I also take on consulting work in machine learning and full-stack applications.
     </Text>
     <Link href={linkedIn.url}>Message me on LinkedIn</Link>
+    </div>
   </Container>
 </BaseLayout>
